@@ -1,0 +1,5 @@
+{
+  "name": "mirador-del-dulce-web",
+  "private": true,
+  "scripts": { "build": "echo 'Web estática: no hay paso de compilación'" }
+}

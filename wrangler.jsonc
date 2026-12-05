@@ -1,0 +1,5 @@
+{
+  "name": "mirador-pruebas",
+  "compatibility_date": "2026-11-23",
+  "assets": { "directory": "./public", "html_handling": "auto-trailing-slash" }
+}
