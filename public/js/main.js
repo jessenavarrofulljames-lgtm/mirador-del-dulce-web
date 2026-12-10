@@ -57,6 +57,23 @@
   applyConsent();
   if (/^\/carta/.test(location.pathname)) track('ver_carta', 'pagina');
 
+  /* ---------- Aviso temporal (franja superior) ----------
+     Para quitarlo: borrar el bloque <div class="announce"> o dejar que caduque (data-until).
+     Para otro aviso: cambiar el texto, data-announce (identificador nuevo) y data-until. */
+  var ann = document.querySelector('[data-announce]');
+  if (ann) {
+    var annId = 'mdd-aviso-' + ann.getAttribute('data-announce');
+    var until = ann.getAttribute('data-until');
+    var closed = false; try { closed = localStorage.getItem(annId) === '1'; } catch (e) {}
+    if (!closed && (!until || new Date() < new Date(until + 'T00:00:00'))) {
+      ann.hidden = false; doc.classList.add('has-announce');
+    }
+    ann.querySelector('[data-announce-close]').addEventListener('click', function () {
+      ann.hidden = true; doc.classList.remove('has-announce');
+      try { localStorage.setItem(annId, '1'); } catch (e) {}
+    });
+  }
+
   /* ---------- Cabecera sólida al hacer scroll ---------- */
   var header = document.querySelector('[data-header]');
   function onScroll() { if (header) header.classList.toggle('is-solid', window.scrollY > 40); }
