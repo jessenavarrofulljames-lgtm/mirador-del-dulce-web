@@ -585,3 +585,14 @@ html.has-announce .site-header{top:36px;height:68px}
 /* Menú móvil: el desenfoque de la cabecera crea un contenedor para los elementos fijos y
    dejaba el menú atrapado dentro de la cabecera al hacer scroll. En móvil, cabecera opaca sin desenfoque. */
 @media (max-width:899px){.site-header.is-solid,.page-solid .site-header{backdrop-filter:none;-webkit-backdrop-filter:none;background:#F5F0E6}}
+/* Menú de viernes y parking */
+.menu-strip--viernes{background:var(--wood,#9A5B34)}
+.menu-strip--viernes:hover{background:#7f4a2a}
+.menu-strip--viernes .menu-strip__text small{color:#F5E6C8}
+.menu-strip--viernes + .menu-strip{margin-top:.6rem}
+@media (min-width:860px){.menus--feature{grid-template-columns:1.4fr 1fr 1fr}.menus--feature > .menu-card:last-child{grid-column:1/-1}}
+.parking{margin:var(--space-m) 0 0;border-radius:var(--radius,14px);overflow:hidden;background:#fff;box-shadow:0 10px 30px rgba(52,61,39,.08)}
+.parking img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.parking figcaption{display:flex;gap:.7rem;align-items:flex-start;padding:.9rem 1.1rem;font-size:.92rem}
+.parking figcaption strong{display:block;font-size:1rem}
+.parking .ico{flex:none;margin-top:.15rem}
